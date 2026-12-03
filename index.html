@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganpati Traders | Wholesale Stationery</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+:root{--blue:#0B1E4B;--gold:#FFC107;--bg:#F2F4F8}
+body{background:var(--bg);padding-bottom:92px;color:#222}
+.top{background:linear-gradient(135deg,#0B1E4B,#1A3A8A);color:#fff;padding:16px 12px 20px;border-radius:0 0 26px 26px;text-align:center;border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:20}
+.top h1{color:var(--gold);font-size:25px;letter-spacing:.5px}
+.top p{font-size:12px;opacity:.9}.tag{background:var(--gold);color:#000;font-size:11px;font-weight:800;padding:4px 10px;border-radius:20px;display:inline-block;margin-top:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px;padding:12px}
+.card{background:#fff;border-radius:14px;padding:10px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.06);border-top:3px solid var(--gold)}
+.card b{font-size:16px;color:var(--blue);display:block}.card span{font-size:11px;color:#666}
+.tabs{display:flex;gap:7px;padding:0 12px;overflow-x:auto}.tabs button{white-space:nowrap;border:0;padding:9px 14px;border-radius:20px;background:#fff;font-weight:700;cursor:pointer}
+.tabs button.active{background:var(--blue);color:var(--gold)}
+.section{padding:12px}.box{background:#fff;border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.box h3{color:var(--blue);font-size:16px;margin-bottom:10px;border-left:4px solid var(--gold);padding-left:8px}
+input,select,textarea{width:100%;padding:11px;border:1.5px solid #ddd;border-radius:12px;margin-bottom:8px;font-size:14px}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-bottom:8px}
+.btn-gold{background:var(--gold)}.btn-blue{background:var(--blue);color:#fff}.btn-green{background:#1B8C3A;color:#fff}.btn-outline{background:#fff;border:2px solid var(--blue);color:var(--blue)}
+.cat{display:flex;gap:7px;overflow-x:auto;margin-bottom:10px}.cat button{white-space:nowrap;border:1px solid #ddd;background:#fff;padding:7px 12px;border-radius:20px;font-size:12px;font-weight:700}.cat button.active{background:var(--blue);color:#fff}
+.prod{display:flex;gap:10px;background:#F8F9FF;padding:10px;border-radius:14px;margin-bottom:8px;border:1px solid #E8EAF6;align-items:center}
+.pimg{width:58px;height:58px;min-width:58px;border-radius:12px;background:linear-gradient(135deg,#FFE082,#FFC107);display:flex;align-items:center;justify-content:center;font-size:28px;overflow:hidden;position:relative}
+.pimg img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.prod b{font-size:13.5px}.prod small{color:#666;font-size:11.5px}
+.price{margin-left:auto;text-align:right}.price b{color:#1B8C3A;font-size:15px}
+.qty{display:flex;gap:6px;align-items:center;justify-content:flex-end;margin-top:5px}.qty button{width:26px;height:26px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-weight:800}
+.cart-item{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #ddd;font-size:13px}
+.kit{background:linear-gradient(135deg,#FFF8E1,#FFF3C4);border:2px solid var(--gold);border-radius:16px;padding:12px;margin-bottom:10px}
+.quote{border:2px solid var(--gold);padding:14px;border-radius:14px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}th{background:var(--blue);color:#fff;padding:8px;text-align:left}td{padding:8px;border-bottom:1px solid #eee}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;padding:9px;box-shadow:0 -2px 12px rgba(0,0,0,.1);z-index:30}.bottom button{flex:1;border:0;background:transparent;font-size:11px;font-weight:700;color:#666}.bottom button.active{color:var(--blue)}.bottom button span{font-size:21px;display:block}
+.hidden{display:none}.alert{background:#FFF3CD;border:1px solid #FFC107;padding:10px;border-radius:12px;font-size:13px;margin-bottom:10px}
+.badge{font-size:10px;padding:3px 7px;border-radius:10px;font-weight:700;background:#E3F2FD;color:#1565C0}
+</style></head><body>
+<div class="top"><div style="font-size:32px">🙏 🕉️ 🙏</div><h1>GANPATI TRADERS</h1><p>Wholesale Stationery • Since 1995</p><div class="tag">✨ BHAROSEMAND NAAM ✨</div>
+<div style="margin-top:10px;display:flex;gap:6px"><button onclick="setRole('admin')" id="roleAdmin" style="flex:1;padding:8px;border-radius:10px;border:0;background:#FFC107;font-weight:800">👑 ADMIN</button><button onclick="setRole('sales')" id="roleSales" style="flex:1;padding:8px;border-radius:10px;border:0;background:#fff;font-weight:800">🧑‍💼 SALESMAN</button></div></div>
+<div class="stats"><div class="card"><b id="sToday">₹0</b><span>Aaj Sale</span></div><div class="card"><b id="sOrders">0</b><span>Orders</span></div><div class="card"><b id="sUdhaar">₹0</b><span>Udhaar</span></div><div class="card"><b id="sStock">0</b><span>Low Stock</span></div></div>
+<div class="tabs"><button class="active" onclick="showTab('home',this)">🏠 Home</button><button onclick="showTab('order',this)">🛒 Order</button><button onclick="showTab('school',this)">🏫 School</button><button onclick="showTab('customers',this)">👥 Khata</button><button onclick="showTab('orders',this)">📦 Orders</button><button onclick="showTab('stock',this)">📊 Stock</button></div>
+<div id="tab-home" class="section">
+<div class="alert">📢 <b>DEMO:</b> Ye Demo App hai. Photo baad me add hogi. Abhi Design + Features dekho. | <b>Offer:</b> Notebook par 5% Extra - Sirf App Walon Ke Liye</div>
+<div class="box"><h3>🔥 Fast Selling - 1 Click Order</h3><div id="fastProducts"></div></div>
+<div class="box"><h3>🏫 School Season - Live</h3><p style="font-size:13px;line-height:1.6">Saraswati Vidya Mandir - 850 Students<br><b style="color:#1B8C3A">Expected Order: ₹4,20,000</b> • Status: Quotation Pending</p><button class="btn btn-gold" onclick="showTab('school',document.querySelectorAll('.tabs button')[2])">School Kit + Quotation Banao →</button></div>
+<div class="box"><h3>📣 Promotion - WhatsApp</h3><textarea id="promoText">🙏 Ganpati Traders ✨ Aaj ka Offer - Notebook & Pen par 5% Extra Discount. Order ke liye reply karein.</textarea><button class="btn btn-green" onclick="shareWA(document.getElementById('promoText').value)">📲 WhatsApp Par Bhejo</button><button class="btn btn-outline" onclick="downloadBackup()">💾 Backup Download - Admin Sync</button><input type="file" id="restoreFile" style="display:none" onchange="restoreBackup(event)"><button class="btn btn-outline" onclick="document.getElementById('restoreFile').click()">📂 Backup Import - Salesman Order Sync</button></div>
+</div>
+<div id="tab-order" class="section hidden">
+<div class="box"><h3>🛒 Naya Order</h3><select id="custType" onchange="renderProducts();renderCart()"><option value="shop">🏪 Dukaan - Wholesale Rate</option><option value="school">🏫 School - School Special Rate</option><option value="office">🏢 Office - Office Rate</option></select><input id="custName" placeholder="Customer / School Ka Naam"><input id="custPhone" placeholder="Mobile Number"><input id="searchProd" placeholder="🔍 Dhoondo - Notebook, Pen, Bag..." oninput="renderProducts()"><div class="cat" id="catBar"></div><div id="productList"></div></div>
+<div class="box"><h3>🧾 Bill</h3><div id="cartList"></div><div style="display:flex;justify-content:space-between;font-weight:800;margin-top:8px"><span>Total:</span><span id="cartTotal">₹0</span></div><br><select id="payMode"><option>Cash</option><option>UPI</option><option>Udhaar</option><option>Advance</option></select><button class="btn btn-gold" onclick="placeOrder()">✅ Order Final Karo</button><button class="btn btn-green" onclick="shareOrderWA()">📲 Bill WhatsApp Par Bhejo</button></div>
+</div>
+<div id="tab-school" class="section hidden">
+<div class="box"><h3>🏫 School Quotation - Gold Letterhead</h3><input id="schoolName" value="Saraswati Vidya Mandir"><input id="schoolStudents" type="number" value="850"><select id="schoolClass"><option>Class 1 Kit - ₹485</option><option>Class 2 Kit - ₹520</option><option>Class 3 Kit - ₹580</option><option>Class 5 Kit - ₹720</option><option>Class 6-8 Kit - ₹950</option><option>Class 9-10 Kit - ₹1250</option></select><button class="btn btn-blue" onclick="makeQuotation()">📄 Quotation Banao</button><div id="quoteArea"></div></div>
+<div class="box"><h3>🎒 Ready Kits</h3><div id="kits"></div></div>
+<div class="box"><h3>📚 School Extra Items</h3><p style="font-size:13px">Register, Attendance Register, Admission Form, Report Card, Certificate, ID Card, Marker, Chart Paper, Medal, Trophy - Sab School Rate Par</p></div>
+</div>
+<div id="tab-customers" class="section hidden"><div class="box"><h3>👥 Khata Book - Udhaar</h3><input id="newCust" placeholder="Naya Customer Ka Naam"><button class="btn btn-blue" onclick="addCustomer()">+ Customer Add Karo</button><div id="custList"></div></div></div>
+<div id="tab-orders" class="section hidden"><div class="box"><h3>📦 Sabhi Orders - Live</h3><div id="orderList"></div></div></div>
+<div id="tab-stock" class="section hidden"><div class="box"><h3>📊 Stock - Low Stock Alert</h3><div id="stockList"></div></div><div class="box"><h3>📈 Aaj Ka Report</h3><p id="reportText" style="font-size:14px;line-height:1.6"></p><button class="btn btn-gold" onclick="shareWA(document.getElementById('reportText').innerText)">📲 Report WhatsApp Par Bhejo</button></div></div>
+<div class="bottom"><button class="active" onclick="showTab('home',this)"><span>🏠</span>Home</button><button onclick="showTab('order',this)"><span>🛒</span>Order</button><button onclick="showTab('school',this)"><span>🏫</span>School</button><button onclick="showTab('orders',this)"><span>📦</span>Orders</button><button onclick="showTab('stock',this)"><span>📊</span>Stock</button></div>
+<script>
+let cats=['All','Notebook','Pen & Pencil','Colour','Bag','Paper & File','School','Office'];
+let curCat='All';
+let products=[
+{id:1,name:"Notebook 120 Pages",cat:"Notebook",emoji:"📓",shop:42,school:38,office:44,stock:1250,img:"images/notebook-120.jpg"},
+{id:2,name:"Notebook 200 Pages",cat:"Notebook",emoji:"📒",shop:65,school:58,office:68,stock:800,img:"images/notebook-200.jpg"},
+{id:3,name:"Register 300 Pages",cat:"Notebook",emoji:"📕",shop:90,school:82,office:95,stock:340,img:"images/register.jpg"},
+{id:4,name:"Drawing Copy",cat:"Notebook",emoji:"📔",shop:35,school:30,office:38,stock:500,img:"images/drawing.jpg"},
+{id:5,name:"Practical Copy",cat:"Notebook",emoji:"📗",shop:48,school:42,office:52,stock:420,img:"images/practical.jpg"},
+{id:6,name:"Cello Pen Blue",cat:"Pen & Pencil",emoji:"🖊️",shop:8,school:7,office:9,stock:5000,img:"images/cello-pen.jpg"},
+{id:7,name:"Flair Pen",cat:"Pen & Pencil",emoji:"🖊️",shop:12,school:10,office:14,stock:3200,img:"images/flair-pen.jpg"},
+{id:8,name:"Gel Pen Set",cat:"Pen & Pencil",emoji:"🖋️",shop:55,school:48,office:60,stock:800,img:"images/gel-pen.jpg"},
+{id:9,name:"Natraj Pencil Pack",cat:"Pen & Pencil",emoji:"✏️",shop:35,school:30,office:38,stock:900,img:"images/pencil.jpg"},
+{id:10,name:"Eraser + Sharpener",cat:"Pen & Pencil",emoji:"🧽",shop:15,school:12,office:18,stock:1500,img:"images/eraser.jpg"},
+{id:11,name:"DOMS Colour 12 Shade",cat:"Colour",emoji:"🎨",shop:45,school:40,office:48,stock:45,img:"images/doms-colour.jpg"},
+{id:12,name:"Crayon Colour",cat:"Colour",emoji:"🖍️",shop:28,school:24,office:30,stock:600,img:"images/crayon.jpg"},
+{id:13,name:"Sketch Pen 12",cat:"Colour",emoji:"🖌️",shop:60,school:52,office:65,stock:350,img:"images/sketch.jpg"},
+{id:14,name:"Water Colour",cat:"Colour",emoji:"🎨",shop:75,school:65,office:80,stock:220,img:"images/water-colour.jpg"},
+{id:15,name:"School Bag",cat:"Bag",emoji:"🎒",shop:280,school:240,office:300,stock:18,img:"images/school-bag.jpg"},
+{id:16,name:"College Bag",cat:"Bag",emoji:"🎒",shop:350,school:310,office:380,stock:25,img:"images/college-bag.jpg"},
+{id:17,name:"Tiffin Box",cat:"Bag",emoji:"🍱",shop:90,school:80,office:95,stock:140,img:"images/tiffin.jpg"},
+{id:18,name:"A4 Paper Rim",cat:"Paper & File",emoji:"📄",shop:260,school:250,office:270,stock:65,img:"images/a4-paper.jpg"},
+{id:19,name:"Chart Paper",cat:"Paper & File",emoji:"📊",shop:12,school:10,office:13,stock:200,img:"images/chart.jpg"},
+{id:20,name:"Office File",cat:"Paper & File",emoji:"📁",shop:22,school:20,office:25,stock:800,img:"images/file.jpg"},
+{id:21,name:"Attendance Register",cat:"School",emoji:"📋",shop:120,school:105,office:130,stock:90,img:"images/attendance.jpg"},
+{id:22,name:"Report Card",cat:"School",emoji:"📜",shop:18,school:15,office:20,stock:1000,img:"images/report-card.jpg"},
+{id:23,name:"ID Card + Holder",cat:"School",emoji:"🪪",shop:25,school:20,office:28,stock:700,img:"images/id-card.jpg"},
+{id:24,name:"Medal Gold",cat:"School",emoji:"🏅",shop:35,school:28,office:40,stock:150,img:"images/medal.jpg"},
+{id:25,name:"White Board Marker",cat:"Office",emoji:"✍️",shop:30,school:26,office:34,stock:400,img:"images/marker.jpg"},
+{id:26,name:"Stapler + Pin",cat:"Office",emoji:"📎",shop:110,school:95,office:120,stock:180,img:"images/stapler.jpg"},
+{id:27,name:"Geometry Box",cat:"School",emoji:"📐",shop:55,school:48,office:60,stock:120,img:"images/geometry.jpg"},
+{id:28,name:"Exam Pad",cat:"School",emoji:"📋",shop:40,school:34,office:45,stock:260,img:"images/exam-pad.jpg"},
+];
+let cart={}; let orders=JSON.parse(localStorage.getItem('gt_orders')||'[]'); let customers=JSON.parse(localStorage.getItem('gt_cust')||'[{"name":"Sharma General Store","due":12500},{"name":"Saraswati Vidya Mandir","due":150000},{"name":"Gupta Stationery","due":0}]');
+function getRate(p){return p[document.getElementById('custType').value]||p.shop}
+function pImg(p){return `<div class="pimg"><span>${p.emoji}</span><img src="${p.img}" onerror="this.remove()" alt=""></div>`}
+function renderProducts(){
+let q=(document.getElementById('searchProd')?.value||'').toLowerCase();
+document.getElementById('catBar').innerHTML=cats.map(c=>`<button class="${c==curCat?'active':''}" onclick="curCat='${c}';renderProducts()">${c}</button>`).join('');
+let html=''; products.filter(p=>(curCat=='All'||p.cat==curCat)&&p.name.toLowerCase().includes(q)).forEach(p=>{let r=getRate(p); html+=`<div class="prod">${pImg(p)}<div><b>${p.name}</b><br><small>${p.cat} • Stock: ${p.stock} ${p.stock<50?'🔴 Low':''}</small></div><div class="price"><b>₹${r}</b><br><small>${document.getElementById('custType').value}</small><div class="qty"><button onclick="addCart(${p.id},-1)">-</button><span>${cart[p.id]||0}</span><button onclick="addCart(${p.id},1)">+</button></div></div></div>`});
+document.getElementById('productList').innerHTML=html||'Koi product nahi mila';
+document.getElementById('fastProducts').innerHTML=products.slice(0,4).map(p=>`<div class="prod">${pImg(p)}<div><b>${p.name}</b><br><small>₹${p.shop} • Stock ${p.stock}</small></div><div class="price"><button style="background:#0B1E4B;color:#FFC107;border:0;padding:8px 12px;border-radius:10px;font-weight:800" onclick="addCart(${p.id},1);showTab('order',document.querySelectorAll('.tabs button')[1])">+ Add</button></div></div>`).join('');
+}
+function addCart(id,d){cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; renderProducts(); renderCart();}
+function renderCart(){let h=''; let t=0; Object.keys(cart).forEach(id=>{let p=products.find(x=>x.id==id); let r=getRate(p); t+=r*cart[id]; h+=`<div class="cart-item"><span>${p.emoji} ${p.name} x ${cart[id]}</span><b>₹${r*cart[id]}</b></div>`}); document.getElementById('cartList').innerHTML=h||'<p style="font-size:13px;color:#888">Cart khaali hai</p>'; document.getElementById('cartTotal').innerText='₹'+t;}
+function placeOrder(){let n=document.getElementById('custName').value||'Walk-in Customer'; let items=[]; let total=0; Object.keys(cart).forEach(id=>{let p=products.find(x=>x.id==id); let r=getRate(p); total+=r*cart[id]; items.push(p.name+' x '+cart[id])}); if(!items.length){alert('Pehle product add karo');return} let o={name:n,total,items:items.join(', '),date:new Date().toLocaleString('hi-IN'),pay:document.getElementById('payMode').value,type:document.getElementById('custType').value}; orders.unshift(o); localStorage.setItem('gt_orders',JSON.stringify(orders)); if(o.pay=='Udhaar'){customers.unshift({name:n,due:total}); localStorage.setItem('gt_cust',JSON.stringify(customers))} cart={}; renderProducts(); renderCart(); renderAll(); alert('✅ Order Final! Admin ko mil gaya - ₹'+total); showTab('orders',document.querySelectorAll('.tabs button')[4]);}
+function renderAll(){document.getElementById('sOrders').innerText=orders.length; let tt=orders.reduce((a,b)=>a+b.total,0); document.getElementById('sToday').innerText='₹'+tt.toLocaleString('en-IN'); document.getElementById('sUdhaar').innerText='₹'+customers.reduce((a,b)=>a+b.due,0).toLocaleString('en-IN'); document.getElementById('sStock').innerText=products.filter(p=>p.stock<50).length;
+document.getElementById('orderList').innerHTML=orders.map(o=>`<div class="prod"><div><b>${o.name}</b><br><small>${o.date} • ${o.pay} • ${o.items}</small></div><div class="price"><b>₹${o.total}</b><br><span class="badge">LIVE</span></div></div>`).join('')||'Koi order nahi';
+document.getElementById('custList').innerHTML=customers.map(c=>`<div class="prod"><div><b>${c.name}</b><br><small>Udhaar: ₹${c.due}</small></div><div class="price"><button style="background:#1B8C3A;color:#fff;border:0;padding:7px 10px;border-radius:8px" onclick="shareWA('Namaste, Ganpati Traders se - Aapka baki ₹${c.due} hai.')">Reminder</button></div></div>`).join('');
+document.getElementById('stockList').innerHTML=products.map(p=>`<div class="prod">${pImg(p)}<div><b>${p.name}</b><br><small>Stock: ${p.stock}</small></div><div class="price">${p.stock<50?'<span style="color:red;font-weight:800">⚠️ ORDER KARO</span>':'<span style="color:green">✅ OK</span>'}</div></div>`).join('');
+document.getElementById('kits').innerHTML=[{n:'Class 1 Kit',p:485,i:'Notebook 4, Pencil 2, Eraser, Crayon, Bag'},{n:'Class 5 Kit',p:720,i:'Notebook 8, Register 2, Geometry, Pen 4'},{n:'Class 9 Kit',p:1250,i:'Notebook 10, Register 3, Geometry, Pen Set'}].map(k=>`<div class="kit"><b>🎒 ${k.n} - ₹${k.p}</b><br><small>${k.i}</small><br><button style="margin-top:8px;background:#0B1E4B;color:#FFC107;border:0;padding:8px 12px;border-radius:8px;font-weight:700" onclick="alert('Kit Order me add ho gaya')">+ Kit Add Karo</button></div>`).join('');
+document.getElementById('reportText').innerHTML=`Aaj Orders: ${orders.length}<br>Aaj Sale: ₹${tt.toLocaleString('en-IN')}<br>Udhaar Baki: ₹${customers.reduce((a,b)=>a+b.due,0).toLocaleString('en-IN')}<br>Low Stock: ${products.filter(p=>p.stock<50).length} items`;
+}
+function makeQuotation(){let s=document.getElementById('schoolName').value; let st=parseInt(document.getElementById('schoolStudents').value||0); let kt=document.getElementById('schoolClass').value; let pr=parseInt(kt.match(/₹(\d+)/)[1]); let tot=st*pr; document.getElementById('quoteArea').innerHTML=`<div class="quote"><h2 style="text-align:center;color:#0B1E4B">🙏 GANPATI TRADERS 🙏</h2><p style="text-align:center;font-size:12px">Wholesale Stationery</p><div style="height:3px;background:#FFC107;margin:10px 0"></div><p><b>To:</b> ${s}<br><b>Date:</b> ${new Date().toLocaleDateString('hi-IN')}</p><table><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Amount</th></tr><tr><td>${kt}</td><td>${st}</td><td>₹${pr}</td><td>₹${tot.toLocaleString('en-IN')}</td></tr></table><p style="font-size:12px;margin-top:8px">Rate 15 din valid. Advance 50%. Delivery 7 din me.</p><button class="btn btn-green" onclick="shareWA('Ganpati Traders Quotation - ${s} - Total ₹${tot}')">📲 WhatsApp Par Bhejo</button></div>`}
+function addCustomer(){let n=document.getElementById('newCust').value; if(!n) return; customers.unshift({name:n,due:0}); localStorage.setItem('gt_cust',JSON.stringify(customers)); renderAll(); document.getElementById('newCust').value='';}
+function showTab(id,btn){document.querySelectorAll('.section').forEach(s=>s.classList.add('hidden')); document.getElementById('tab-'+id).classList.remove('hidden'); document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); window.scrollTo(0,0);}
+function setRole(r){document.getElementById('roleAdmin').style.background=r=='admin'?'#FFC107':'#fff'; document.getElementById('roleSales').style.background=r=='sales'?'#FFC107':'#fff'; alert(r=='admin'?'👑 Admin Mode ON - Saare Orders + Udhaar dikhega':'🧑‍💼 Salesman Mode ON - Sirf Order lena hai');}
+function shareWA(t){window.open('https://wa.me/?text='+encodeURIComponent(t))}
+function shareOrderWA(){shareWA('🙏 Ganpati Traders Bill - Customer: '+(document.getElementById('custName').value||'Customer')+' - Total: '+document.getElementById('cartTotal').innerText)}
+function downloadBackup(){let d={orders,customers,date:new Date().toISOString()}; let b=new Blob([JSON.stringify(d)],{type:'application/json'}); let a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='Ganpati-Backup.json'; a.click(); alert('Backup download ho gaya - Admin ko WhatsApp par bhej do');}
+function restoreBackup(e){let f=e.target.files[0]; let r=new FileReader(); r.onload=()=>{let d=JSON.parse(r.result); if(d.orders) orders=d.orders; if(d.customers) customers=d.customers; localStorage.setItem('gt_orders',JSON.stringify(orders)); localStorage.setItem('gt_cust',JSON.stringify(customers)); renderAll(); alert('✅ Sync Ho Gaya! '+orders.length+' orders aa gaye');}; r.readAsText(f);}
+renderProducts(); renderCart(); renderAll();
+</script></body></html>
